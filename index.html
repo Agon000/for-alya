@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You 🍪❤️</title>
+
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Georgia, "Times New Roman", serif;
+    background:
+      radial-gradient(
+        circle at 15% 20%,
+        rgba(255,255,255,.8) 0 4px,
+        transparent 5px
+      ),
+      radial-gradient(
+        circle at 85% 15%,
+        rgba(255,255,255,.7) 0 3px,
+        transparent 4px
+      ),
+      linear-gradient(
+        135deg,
+        #fff4ee,
+        #ffe5df 45%,
+        #fcecf4
+      );
+    color: #5b3940;
+    overflow-x: hidden;
+  }
+
+  /* =========================
+     FLOATING HEARTS
+     ========================= */
+
+  .hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+  }
+
+  .heart {
+    position: absolute;
+    font-size: 18px;
+    opacity: .55;
+    animation: float 9s linear infinite;
+  }
+
+  @keyframes float {
+    0% {
+      transform: translateY(105vh) rotate(0);
+      opacity: 0;
+    }
+
+    15% {
+      opacity: .55;
+    }
+
+    85% {
+      opacity: .55;
+    }
+
+    100% {
+      transform: translateY(-15vh) rotate(25deg);
+      opacity: 0;
+    }
+  }
+
+  /* =========================
+     MAIN
+     ========================= */
+
+  main {
+    position: relative;
+    z-index: 1;
+    width: min(900px,92%);
+    margin: auto;
+    padding: 55px 0 70px;
+  }
+
+  /* =========================
+     HERO
+     ========================= */
+
+  .hero {
+    text-align: center;
+    padding: 25px 10px 35px;
+  }
+
+  .small {
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-size: .72rem;
+    color: #a76c77;
+  }
+
+  h1 {
+    margin: 12px 0 8px;
+    font-size: clamp(2.6rem,8vw,5rem);
+    color: #8c4554;
+    font-weight: 600;
+  }
+
+  .subtitle {
+    font-size: 1.15rem;
+    color: #815761;
+  }
+
+  .aside {
+    display: inline-block;
+    font-family:
+      "Brush Script MT",
+      "Segoe Script",
+      "Lucida Handwriting",
+      cursive;
+    font-size: .78em;
+    font-style: italic;
+    line-height: 1.25;
+    color: #9b6470;
+    margin: 0 .08em;
+  }
+
+  /* =========================
+     LETTER REVEAL
+     ========================= */
+
+  .letter-reveal {
+    text-align: center;
+  }
+
+  .envelope {
+    position: relative;
+    width: min(430px,90vw);
+    height: 270px;
+    margin: 10px auto 20px;
+    border: 0;
+    border-radius: 24px;
+    cursor: pointer;
+    background: linear-gradient(
+      145deg,
+      #e7a7b2,
+      #c9798b
+    );
+    box-shadow:
+      0 22px 50px rgba(116,58,71,.22);
+    color: white;
+    transition:
+      transform .25s ease,
+      opacity .4s ease;
+    overflow: hidden;
+  }
+
+  .envelope::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(
+        135deg,
+        transparent 49%,
+        rgba(255,255,255,.18) 50%,
+        transparent 51%
+      );
+    opacity: .9;
+  }
+
+  .envelope::after {
+    content: "";
+    position: absolute;
+    top: -105px;
+    left: 50%;
+    width: 300px;
+    height: 210px;
+    transform:
+      translateX(-50%)
+      rotate(45deg);
+    background: #f0b4bd;
+    border-radius: 18px;
+    opacity: .9;
+  }
+
+  .envelope-heart {
+    position: relative;
+    z-index: 2;
+    display: block;
+    font-size: 3.5rem;
+    margin-top: 48px;
+    animation: beat 1.3s infinite;
+  }
+
+  .envelope-label {
+    position: relative;
+    z-index: 2;
+    display: block;
+    margin-top: 12px;
+    font:
+      600 1.05rem
+      Georgia,
+      "Times New Roman",
+      serif;
+    letter-spacing: .5px;
+  }
+
+  .envelope:hover {
+    transform:
+      translateY(-6px)
+      scale(1.015);
+  }
+
+  .letter-wrap {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transform:
+      translateY(-18px)
+      scale(.98);
+    transition:
+      grid-template-rows .8s ease,
+      opacity .55s ease,
+      transform .8s ease;
+  }
+
+  .letter-wrap > .letter {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .letter-wrap.open {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transform:
+      translateY(0)
+      scale(1);
+    margin-top: 15px;
+  }
+
+  .envelope.open {
+    transform:
+      translateY(-8px)
+      scale(.96);
+    opacity: .2;
+    pointer-events: none;
+  }
+
+  /* =========================
+     LETTER
+     ========================= */
+
+  .letter {
+    background: rgba(255,255,255,.82);
+    border: 1px solid rgba(157,87,103,.16);
+    box-shadow:
+      0 25px 70px rgba(116,58,71,.14);
+    border-radius: 28px;
+    padding: clamp(28px,6vw,62px);
+    backdrop-filter: blur(10px);
+  }
+
+  .letter-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #b16e7a;
+    font-size: .9rem;
+    margin-bottom: 28px;
+  }
+
+  .cookie-stamp {
+    font-size: 1.5rem;
+  }
+
+  .letter p {
+    font-size:
+      clamp(1.05rem,2vw,1.24rem);
+    line-height: 1.95;
+    margin: 0 0 18px;
+  }
+
+  /* =========================
+     CURRENT CHALLENGER EMBLEM
+     ========================= */
+
+  .closing {
+    text-align: right;
+    margin-top: 30px;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: #914d5b;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  /*
+    The current Challenger crest uses two
+    Riot assets layered together:
+
+    1. 09_challenger_base.png
+       = wings + gold circular frame
+
+    2. 09_challenger_division1.png
+       = Challenger centerpiece
+  */
+
+  .challenger-icon {
+    position: relative;
+    display: inline-block;
+
+    width: 82px;
+    height: 82px;
+
+    margin-left: 10px;
+
+    vertical-align: middle;
+    flex-shrink: 0;
+  }
+
+  .challenger-base {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    display: block;
+  }
+
+  .challenger-center {
+    position: absolute;
+
+    width: 22%;
+    height: auto;
+
+    left: 50%;
+    top: 50%;
+
+    transform:
+      translate(-50%, -50%);
+
+    display: block;
+
+    object-fit: contain;
+  }
+
+  /* No glow */
+
+  /* =========================
+     COOKIE SECTION
+     ========================= */
+
+  .cookie-section {
+    text-align: center;
+    padding: 55px 10px 20px;
+  }
+
+  .cookie-section h2 {
+    color: #8c4554;
+    font-size: 2rem;
+    margin-bottom: 8px;
+  }
+
+  .cookie-section p {
+    color: #8b6068;
+  }
+
+  .cookie-container {
+    position: relative;
+    display: inline-block;
+    margin: 28px auto 18px;
+  }
+
+  .click-badge {
+    position: absolute;
+    top: -12px;
+    right: -10px;
+
+    background: #8c4554;
+    color: white;
+
+    font-size: .75rem;
+    font-weight: bold;
+
+    padding: 4px 10px;
+
+    border-radius: 12px;
+
+    letter-spacing: .5px;
+
+    animation: bounce 1.8s infinite;
+
+    pointer-events: none;
+
+    box-shadow:
+      0 4px 10px rgba(0,0,0,.15);
+  }
+
+  .cookie {
+    width: 130px;
+    height: 130px;
+
+    border-radius: 50%;
+    border: 3px solid rgba(255,255,255,.6);
+
+    cursor: pointer;
+    display: block;
+
+    font-size: 4rem;
+
+    background: #d99a63;
+
+    box-shadow:
+      0 0 0 0 rgba(217,154,99,.5),
+      inset -9px -10px 0 rgba(125,69,38,.13),
+      0 16px 30px rgba(109,61,39,.2);
+
+    transition:
+      transform .2s ease,
+      box-shadow .2s ease,
+      border-color .2s ease;
+
+    animation: cookiePulse 2s infinite;
+  }
+
+  .cookie:hover {
+    transform:
+      scale(1.08)
+      rotate(-4deg);
+
+    border-color: #ffffff;
+
+    box-shadow:
+      0 0 20px rgba(217,154,99,.7),
+      inset -9px -10px 0 rgba(125,69,38,.13),
+      0 20px 35px rgba(109,61,39,.3);
+  }
+
+  .cookie:active {
+    transform:
+      scale(.92)
+      rotate(4deg);
+  }
+
+  /* =========================
+     PRANK COOKIE
+     ========================= */
+
+  .prank-cookie-wrap {
+    margin-top: 38px;
+    padding-top: 22px;
+
+    border-top:
+      1px dashed
+      rgba(140,69,84,.2);
+
+    position: relative;
+    display: inline-block;
+  }
+
+  .prank-hint {
+    font-size: .92rem;
+    color: #a2747c;
+    margin: 0 0 12px;
+    font-style: italic;
+  }
+
+  .prank-cookie {
+    width: 82px;
+    height: 82px;
+
+    border-radius: 50%;
+
+    border:
+      2px solid
+      rgba(255,255,255,.5);
+
+    cursor: pointer;
+
+    font-size: 2.7rem;
+
+    background: #d99a63;
+
+    box-shadow:
+      inset -7px -8px 0 rgba(125,69,38,.13),
+      0 12px 22px rgba(109,61,39,.18);
+
+    transition:
+      transform .2s ease,
+      box-shadow .2s ease;
+
+    animation:
+      cookiePulse 2.5s infinite;
+  }
+
+  .prank-cookie:hover {
+    transform:
+      scale(1.1)
+      rotate(8deg);
+
+    border-color: #ffffff;
+
+    box-shadow:
+      0 0 15px rgba(217,154,99,.6),
+      0 14px 25px rgba(109,61,39,.25);
+  }
+
+  .prank-cookie:active {
+    transform:
+      scale(.9)
+      rotate(-8deg);
+  }
+
+  /* =========================
+     ANIMATIONS
+     ========================= */
+
+  @keyframes cookiePulse {
+
+    0% {
+      box-shadow:
+        0 0 0 0 rgba(217,154,99,.5),
+        0 16px 30px rgba(109,61,39,.2);
+    }
+
+    70% {
+      box-shadow:
+        0 0 0 15px rgba(217,154,99,0),
+        0 16px 30px rgba(109,61,39,.2);
+    }
+
+    100% {
+      box-shadow:
+        0 0 0 0 rgba(217,154,99,0),
+        0 16px 30px rgba(109,61,39,.2);
+    }
+  }
+
+  @keyframes bounce {
+
+    0%,100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-5px);
+    }
+  }
+
+  .message {
+    min-height: 48px;
+
+    font-size: 1.08rem;
+    color: #7b4a54;
+
+    opacity: 0;
+
+    transform:
+      translateY(8px);
+
+    transition: .35s;
+  }
+
+  .message.show {
+    opacity: 1;
+
+    transform:
+      translateY(0);
+  }
+
+  .footer {
+    text-align: center;
+    margin-top: 45px;
+
+    color: #a2747c;
+
+    font-size: .9rem;
+  }
+
+  .tiny-heart {
+    display: inline-block;
+    animation: beat 1.3s infinite;
+  }
+
+  @keyframes beat {
+    50% {
+      transform: scale(1.25);
+    }
+  }
+
+  /* =========================
+     MOBILE
+     ========================= */
+
+  @media(max-width:600px) {
+
+    main {
+      padding-top: 28px;
+    }
+
+    .letter {
+      border-radius: 22px;
+    }
+
+    .letter p {
+      line-height: 1.8;
+    }
+
+    .challenger-icon {
+      width: 68px;
+      height: 68px;
+      margin-left: 7px;
+    }
+
+    .closing {
+      font-size: 1.05rem;
+    }
+  }
+
+</style>
+</head>
+
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<main>
+
+  <!-- =========================
+       HERO
+       ========================= -->
+
+  <section class="hero">
+
+    <div class="small">
+      a little something for you
+    </div>
+
+    <h1>
+      FOR ALYA ❤️
+    </h1>
+
+  </section>
+
+
+  <!-- =========================
+       LETTER
+       ========================= -->
+
+  <section class="letter-reveal">
+
+    <button
+      class="envelope"
+      id="envelope"
+      aria-label="Open your letter"
+    >
+
+      <span class="envelope-heart">
+        ❤️
+      </span>
+
+      <span class="envelope-label">
+        Open your letter
+      </span>
+
+    </button>
+
+
+    <div
+      class="letter-wrap"
+      id="letterWrap"
+    >
+
+      <article class="letter">
+
+        <div class="letter-top">
+
+          <span>
+            My favorite person
+          </span>
+
+          <span class="cookie-stamp">
+            🍪
+          </span>
+
+        </div>
+
+
+        <p>
+          I wish more than anything that I could spend my days with u,
+          but even though we’re apart, I hope you know just how much I love
+          and miss u. Being away from u is never easy, but it also makes me
+          appreciate u even more. U are fr the most amazing person ive ever
+          meet, so sweet and kind and patient
+          <span class="aside">
+            (not to mention the most beautiful, hot, lethal, pretty girl in the world)
+          </span>
+          no one deserves u but im so glad i have u.
+        </p>
+
+
+        <p>
+          Every call, every text, every little moment we had means the world
+          to me. You make all of this distance worth it, and I wouldn’t trade
+          what we have for anything.
+        </p>
+
+
+        <p>
+          I can’t wait for the day when I don’t have to miss u anymore,
+          when I can finally hold u instead of just wishing for it, but until
+          then, just know that no matter how far we are, you’re always in my heart.
+        </p>
+
+
+        <p>
+          I love you so much Alya, and I’m so lucky to have you.
+        </p>
+
+
+        <!-- CURRENT CHALLENGER EMBLEM -->
+
+        <div class="closing">
+
+          <span>
+            By Agon the challenger
+          </span>
+
+
+          <span
+            class="challenger-icon"
+            title="Challenger"
+          >
+
+            <!-- Current 2026 Challenger outer crest -->
+
+            <img
+              class="challenger-base"
+              src="https://raw.communitydragon.org/latest/game/assets/loadouts/regalia/crests/ranked/09_challenger/09_challenger_base.png"
+              alt=""
+              aria-hidden="true"
+            >
+
+
+            <!-- Current 2026 Challenger center -->
+
+            <img
+              class="challenger-center"
+              src="https://raw.communitydragon.org/latest/game/assets/loadouts/regalia/crests/ranked/09_challenger/09_challenger_division1.png"
+              alt="League of Legends Challenger Rank Emblem"
+            >
+
+          </span>
+
+        </div>
+
+      </article>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================
+       COOKIES
+       ========================= -->
+
+  <section class="cookie-section">
+
+    <h2>
+      A little cookie for you 🍪
+    </h2>
+
+    <p>
+      Because I know how much you love them.
+    </p>
+
+
+    <div class="cookie-container">
+
+      <span class="click-badge">
+        Click me! 👇
+      </span>
+
+      <button
+        class="cookie"
+        id="cookie"
+        aria-label="Open the cookie"
+      >
+        🍪
+      </button>
+
+    </div>
+
+
+    <div
+      class="message"
+      id="message"
+    ></div>
+
+
+    <!-- PRANK COOKIE -->
+
+    <div class="prank-cookie-wrap">
+
+      <p class="prank-hint">
+        🍪 One more cookie... this one is special.
+      </p>
+
+      <button
+        class="prank-cookie"
+        id="prankCookie"
+        aria-label="Open the special cookie"
+      >
+        🍪
+      </button>
+
+    </div>
+
+  </section>
+
+</main>
+
+
+<script>
+
+  /* =========================
+     RICKROLL COOKIE
+     ========================= */
+
+  document
+    .getElementById("prankCookie")
+    .addEventListener("click", () => {
+
+      window.open(
+        "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+        "_blank",
+        "noopener,noreferrer"
+      );
+
+    });
+
+
+  /* =========================
+     OPEN LETTER
+     ========================= */
+
+  document
+    .getElementById("envelope")
+    .addEventListener("click", () => {
+
+      document
+        .getElementById("envelope")
+        .classList.add("open");
+
+      document
+        .getElementById("letterWrap")
+        .classList.add("open");
+
+      setTimeout(() => {
+
+        document
+          .getElementById("letterWrap")
+          .scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+          });
+
+      }, 350);
+
+    });
+
+
+  /* =========================
+     COOKIE MESSAGES
+     ========================= */
+
+  const messages = [
+
+    "u will always be my favorite noobik ❤️",
+
+    "i love u more than anyone (eventho ur a lil autistic xddd) ❤️",
+
+    "i love ur vocabulary smm keep makin more lol 😭❤️",
+
+    "i think i deserve a pic now xdd 👀"
+
+  ];
+
+
+  document
+    .getElementById("cookie")
+    .addEventListener("click", () => {
+
+      const msg =
+        messages[
+          Math.floor(
+            Math.random() * messages.length
+          )
+        ];
+
+      const el =
+        document.getElementById("message");
+
+      el.textContent = msg;
+
+      el.classList.remove("show");
+
+      requestAnimationFrame(() => {
+
+        el.classList.add("show");
+
+      });
+
+    });
+
+
+  /* =========================
+     FLOATING HEARTS
+     ========================= */
+
+  const hearts =
+    document.getElementById("hearts");
+
+  const symbols = [
+    "♡",
+    "♥",
+    "❤",
+    "✦",
+    "🍪"
+  ];
+
+
+  for (let i = 0; i < 22; i++) {
+
+    const h =
+      document.createElement("div");
+
+    h.className = "heart";
+
+    h.textContent =
+      symbols[
+        Math.floor(
+          Math.random() * symbols.length
+        )
+      ];
+
+    h.style.left =
+      Math.random() * 100 + "%";
+
+    h.style.animationDelay =
+      Math.random() * 9 + "s";
+
+    h.style.animationDuration =
+      7 + Math.random() * 7 + "s";
+
+    h.style.fontSize =
+      12 + Math.random() * 15 + "px";
+
+    hearts.appendChild(h);
+
+  }
+
+</script>
+
+</body>
+</html>
